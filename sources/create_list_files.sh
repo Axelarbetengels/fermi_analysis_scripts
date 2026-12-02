@@ -10,13 +10,13 @@ done
 
 for dir in */; do
 
+    data_dir="${dir}Data"
+    mkdir -p "$data_dir"
+
     for item in "$dir"*; do
         [ -e "$item" ] || continue
 
-        # Skip Data itself
         [ "$(basename "$item")" = "Data" ] && continue
-
-        # Skip source_model
         [ "$(basename "$item")" = "source_model" ] && continue
 
         mv "$item" "$data_dir/"
