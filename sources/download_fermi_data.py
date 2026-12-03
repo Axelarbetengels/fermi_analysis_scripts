@@ -43,7 +43,7 @@ SOURCES = [
 
 
 def create_request(source_name):
-
+    FermiLAT.clear_cache()
     request = FermiLAT.query_object(
               source_name,
               searchradius=str(SEARCH_RADIUS),
